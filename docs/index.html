@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Discord 데이터 패키지에서 내 서버·DM 메시지를 검색하고 백업합니다.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>ClearDiscord Web</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="top"><div class="shell top-inner"><span class="mark" aria-hidden="true"></span><span>ClearDiscord</span></div></header>
+  <main class="shell">
+    <section class="import-pane" aria-labelledby="title">
+      <div>
+        <h1 id="title">내 Discord 메시지 정리</h1>
+        <p>데이터 패키지에서 내가 보낸 서버·DM 메시지를 찾아보고, 선택한 메시지를 백업하세요.</p>
+        <a href="https://support.discord.com/hc/ko/articles/360004027692" target="_blank" rel="noopener noreferrer">데이터 패키지 요청 방법</a>
+      </div>
+      <div class="drop" id="drop">
+        <div class="archive-icon" aria-hidden="true"></div>
+        <strong>Discord 데이터 패키지</strong>
+        <p id="hint">ZIP을 끌어놓거나 파일을 선택하세요.</p>
+        <input id="archive" type="file" accept=".zip,application/zip" hidden>
+        <button class="button import-button" type="button" id="pick">ZIP 파일 불러오기</button>
+      </div>
+    </section>
+    <p class="status" id="status" role="status">파일과 메시지는 브라우저 안에서 처리됩니다.</p>
+    <div class="workspace">
+      <aside class="panel filters" aria-labelledby="filters-title">
+        <h2 id="filters-title">검색 조건</h2>
+        <form id="filters">
+          <fieldset id="filter-fields" disabled>
+            <label for="keyword">키워드</label>
+            <input id="keyword" type="search" placeholder="메시지 본문 검색">
+            <label for="channel">서버 채널 / DM</label>
+            <select id="channel"><option value="">모든 서버 채널 및 DM</option></select>
+            <div class="dates">
+              <div><label for="from">시작일</label><input type="date" id="from"></div>
+              <div><label for="through">종료일</label><input type="date" id="through"></div>
+            </div>
+            <div class="options">
+              <label><input type="checkbox" id="attachments"> 첨부파일이 있는 메시지</label>
+              <label><input type="checkbox" id="links"> 링크가 있는 메시지</label>
+              <label><input type="checkbox" id="privacy"> 미리보기에서 본문 가리기</label>
+            </div>
+            <button class="button primary" type="submit">검색 적용</button>
+          </fieldset>
+        </form>
+      </aside>
+      <section class="results" aria-labelledby="results-title">
+        <header class="results-head">
+          <div><h2 id="results-title" tabindex="-1">검색 결과</h2><p id="count" role="status">Discord에서 삭제할 메시지는 원본을 열어 확인하세요.</p></div>
+          <button class="button primary" type="button" id="backup" disabled>선택한 메시지 백업</button>
+        </header>
+        <div class="selection" id="selection" hidden>
+          <span id="selected-count" role="status">0건 선택</span>
+          <button type="button" class="simple" id="select">결과 전체 선택</button>
+          <button type="button" class="simple" id="clear" disabled>선택 해제</button>
+        </div>
+        <ul id="messages" class="messages"></ul>
+        <div class="empty" id="empty"><strong>표시할 메시지가 없습니다</strong><p>Discord 데이터 패키지를 먼저 불러오세요.</p></div>
+        <nav class="pages" id="pages" aria-label="검색 결과 페이지" hidden>
+          <button type="button" class="button secondary" id="prev">이전</button>
+          <span id="page-number"></span>
+          <button type="button" class="button secondary" id="next">다음</button>
+        </nav>
+      </section>
+    </div>
+  </main>
+  <dialog id="preview" aria-labelledby="preview-title">
+    <div class="dialog-head"><h2 id="preview-title">메시지 본문</h2><button type="button" class="button secondary" id="close-preview">닫기</button></div>
+    <p id="preview-body"></p>
+  </dialog>
+</body>
+</html>

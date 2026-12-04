@@ -2,6 +2,8 @@
 
 # 🧹 디스코드 메시지 청소 대시보드 (Undiscord Python GUI)
 
+**[ClearDiscord 웹 버전](https://libralightluda.github.io/ClearDiscord/)** · Discord 데이터 패키지로 내 서버·DM 메시지를 검색하고 백업합니다. 선택한 메시지는 Discord에서 열어 직접 삭제할 수 있습니다.
+
 이 프로그램은 내가 디스코드 채팅방이나 1:1 대화방(DM)에 썼던 과거의 메시지들을 한 번에 안전하고 깨끗하게 지워주는 편리한 개인용 도구입니다.
 
 ---
